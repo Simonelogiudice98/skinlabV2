@@ -50,6 +50,16 @@ export const concerns: Concern[] = [
       "Post acne texture, pitting and dark marks can be improved through collagen stimulation and resurfacing. We create structured plans that rebuild the skin from within for smoother, refined texture.",
     treatments: ["Microneedling", "Chemical Peels", "Targeted resurfacing"],
   },
+  {
+    title: "Texture",
+    description:
+      "Texture concerns such as enlarged pores, uneven skin texture and roughness can make skin appear dull and less refined. We use targeted treatments and advanced techniques to smooth the skin's surface, promote cell turnover and reveal a softer, more even complexion.",
+    treatments: [
+      "Chemical Peels",
+      "Microneedling",
+      "Personalised homecare plan",
+    ],
+  },
 ];
 
 export const treatmentsContent: TreatmentsContent = {

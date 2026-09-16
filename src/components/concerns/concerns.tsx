@@ -2,7 +2,7 @@ import type { Concern } from "../../interfaces/skinLab.types";
 import styles from "./concerns.module.scss";
 import SectionTitle from "../sectionTitle/sectionTitle";
 
-import { Sun, Layers, Shield, Sparkles } from "lucide-react";
+import { Sun, Layers, Shield, Sparkles, Waves } from "lucide-react";
 import BookConsultationButton from "../bookConsultationButton/BookConsultationButton";
 
 type Props = {
@@ -13,6 +13,7 @@ const iconByTitle: Record<string, React.ReactNode> = {
   Hyperpigmentation: <Sun size={20} strokeWidth={1.6} />,
   "Acne Scarring": <Layers size={20} strokeWidth={1.6} />,
   Rosacea: <Shield size={20} strokeWidth={1.6} />,
+  Texture: <Waves size={20} strokeWidth={1.6} />,
 };
 
 const ConcernsSection: React.FC<Props> = ({ concerns }) => {
