@@ -29,7 +29,7 @@ docs
 AGENTS.md
 CLAUDE.md
 /.claude/
-
+.claude
 
 # debug
 npm-debug.log*

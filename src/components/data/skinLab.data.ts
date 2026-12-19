@@ -319,6 +319,11 @@ export const faqItems: FaqItem[] = [
     answer:
       "You may be invited to join The Medical Skin Lab Circle, our complimentary maintenance programme designed to support your skin beyond your initial treatment journey.",
   },
+  {
+    question: "Do you offer Sunday appointments?",
+    answer:
+      "Yes. Sunday appointments are available twice monthly at our Croydon location. Please refer to our online booking calendar for available dates.",
+  },
 ];
 
 export const faqClosing: FaqClosing = {
