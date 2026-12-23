@@ -67,7 +67,6 @@ export const treatmentsContent: TreatmentsContent = {
     badge: "Signature Treatment Plan",
     title: "Complete Skin Transformation Plan",
     price: "£2,050",
-    savingsNote: "Save £450 compared with individual treatment",
     paragraphs: [
       "Our most comprehensive treatment plan combines clinical microneedling and medical grade chemical peels to improve acne scarring, hyperpigmentation and uneven skin texture.",
       "Using evidence based Mesoestetic treatment protocols, your plan is tailored to your individual skin concerns to achieve safe, long lasting results.",
@@ -96,7 +95,6 @@ export const treatmentsContent: TreatmentsContent = {
     {
       title: "Skin Clarity Plan",
       price: "£750",
-      savingsNote: "Save £75 compared with individual treatments",
       description:
         "Designed for mild hyperpigmentation, post inflammatory pigmentation and uneven skin tone.",
       includesHeading: "Includes:",
@@ -119,47 +117,56 @@ export const treatmentsContent: TreatmentsContent = {
     {
       title: "Skin Renewal Plan",
       price: "£950",
-      savingsNote: "Save up to £150 compared with individual treatments",
       description:
-        "A tailored treatment programme designed to improve skin quality, with your pathway selected according to your individual skin assessment and goals.",
-      includesHeading: "Includes:",
+        "A tailored treatment programme designed to improve skin quality, with your treatment pathway selected according to your individual skin assessment, concerns and goals.",
+      includesHeading: "Includes",
       /* Two routes, one plan. They are alternatives, never cumulative, which
          is why they live outside `includes` — the checklist below is what both
          routes share. */
       pathways: [
         {
           label: "Peel Pathway",
-          text: "4 Clinical Chemical Peel sessions",
-          note: "Each peel is individually selected and adjusted throughout your plan based on your skin's response.",
+          items: [
+            "4 Clinical Chemical Peel sessions.",
+            "Each peel is individually selected and adjusted throughout your programme based on your skin’s response.",
+          ],
         },
         {
           label: "Microneedling Pathway",
-          text: "3 Clinical Microneedling treatments",
-          note: "Includes treatment of the face + neck.",
+          items: [
+            "3 Clinical Microneedling treatments.",
+            "Includes treatment of the face and neck.",
+          ],
         },
       ],
+      sharedIncludesHeading: "All Programmes Include",
       includes: [
-        { text: "Personalised treatment plan" },
-        { text: "Progress reviews" },
-        { text: "Homecare recommendations" },
+        { text: "Personalised treatment plan." },
+        { text: "Progress reviews." },
+        { text: "Homecare recommendations." },
       ],
       metaBoxes: [
         {
           heading: "Treatment Frequency",
-          lines: ["Every 3–6 weeks"],
-          note: "Treatment intervals are tailored to your skin, treatment pathway and response.",
+          lines: ["Every 3–6 weeks."],
+          note: "Treatment intervals are tailored to your skin, selected treatment pathway and individual response.",
         },
         {
-          heading: "Treatment Plan",
-          lines: ["4 Clinical Peels or 3 Microneedling Treatments"],
-          note: "Your recommended pathway will be determined following your clinical skin assessment.",
+          heading: "Your Treatment Plan",
+          lines: ["Your programme includes ONE of the following:"],
+          items: [
+            "4 Clinical Chemical Peel sessions; OR",
+            "3 Clinical Microneedling treatments.",
+          ],
+          note: "Your recommended pathway will be determined following your clinical skin assessment to ensure the most appropriate approach for your skin.",
         },
       ],
+      footerNote:
+        "Please note: The two treatment pathways cannot be combined within one package.",
     },
     {
       title: "Intensive Skin Renewal",
       price: "£1,250",
-      savingsNote: "Save £150 compared with individual treatments",
       description:
         "Designed for moderate to advanced acne scarring and textural concerns.",
       performedWith:

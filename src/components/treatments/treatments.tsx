@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import SectionTitle from "../sectionTitle/sectionTitle";
 import styles from "./treatments.module.scss";
 import type {
@@ -23,17 +24,32 @@ interface Props {
   content: TreatmentsContent;
 }
 
-/* One of two alternative routes through a plan. Rendered as a labelled block
-   above the shared checklist, never as a checklist item: as a check row it
-   would read as "4 peels AND 3 microneedling", which is not what is sold. */
+function SavingsBanner() {
+  return (
+    <p className={styles.savings}>
+      <strong className={styles.savingsAmount}>Save £75</strong>{" "}
+      <em className={styles.savingsComparison}>
+        Compared with individual treatments
+      </em>
+    </p>
+  );
+}
+
+function DetailList({ items }: { items: string[] }) {
+  return (
+    <ul className={styles.detailList}>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
 function PathwayBlock({ pathway }: { pathway: Pathway }) {
   return (
     <div className={styles.pathway}>
       <div className={styles.pathwayLabel}>{pathway.label}</div>
-      <span className={styles.pathwayText}>{pathway.text}</span>
-      {pathway.note ? (
-        <em className={styles.pathwayNote}>{pathway.note}</em>
-      ) : null}
+      <DetailList items={pathway.items} />
     </div>
   );
 }
@@ -42,11 +58,13 @@ function IncludeList({
   heading,
   items,
   pathways,
+  sharedIncludesHeading,
   variant = "check",
 }: {
   heading: string;
   items: IncludeItem[];
   pathways?: Pathway[];
+  sharedIncludesHeading?: string;
   variant?: "check" | "dash";
 }) {
   return (
@@ -55,11 +73,22 @@ function IncludeList({
 
       {pathways?.length ? (
         <div className={styles.pathways}>
-          {pathways.map((pathway) => (
-            <PathwayBlock key={pathway.label} pathway={pathway} />
+          {pathways.map((pathway, index) => (
+            <Fragment key={pathway.label}>
+              {index > 0 && <div className={styles.pathwayLabel}>OR</div>}
+              <PathwayBlock pathway={pathway} />
+            </Fragment>
           ))}
         </div>
       ) : null}
+
+      {sharedIncludesHeading && (
+        <div
+          className={`${styles.includesHeading} ${styles.sharedIncludesHeading}`}
+        >
+          {sharedIncludesHeading}
+        </div>
+      )}
 
       <ul className={styles.includesList}>
         {items.map((item) => (
@@ -103,6 +132,7 @@ function MetaBoxRow({ box }: { box: MetaBox }) {
             {line}
           </div>
         ))}
+        {box.items && <DetailList items={box.items} />}
         {box.note ? <p className={styles.metaNote}>{box.note}</p> : null}
       </div>
     </div>
@@ -193,11 +223,7 @@ export default function TreatmentsSection({ content }: Props) {
               <span className={`${styles.price} ${styles.signaturePrice}`}>
                 {signaturePlan.price}
               </span>
-              {signaturePlan.savingsNote ? (
-                <p className={`${styles.savings} ${styles.savingsEnd}`}>
-                  {signaturePlan.savingsNote}
-                </p>
-              ) : null}
+              <SavingsBanner />
             </div>
           </div>
 
@@ -224,15 +250,16 @@ export default function TreatmentsSection({ content }: Props) {
         <h3 className={styles.ruleLabel}>{plansHeading}</h3>
         <div className={styles.planGrid}>
           {plans.map((plan) => (
-            <article key={plan.title} className={styles.card}>
+            <article
+              key={plan.title}
+              className={`${styles.card} ${styles.planCard}`}
+            >
               <div className={styles.cardTop}>
                 <h4 className={styles.cardTitle}>{plan.title}</h4>
                 <span className={styles.price}>{plan.price}</span>
               </div>
 
-              {plan.savingsNote ? (
-                <p className={styles.savings}>{plan.savingsNote}</p>
-              ) : null}
+              <SavingsBanner />
 
               <p className={styles.text}>{plan.description}</p>
               {plan.performedWith ? (
@@ -243,6 +270,7 @@ export default function TreatmentsSection({ content }: Props) {
                 heading={plan.includesHeading}
                 items={plan.includes}
                 pathways={plan.pathways}
+                sharedIncludesHeading={plan.sharedIncludesHeading}
               />
 
               <div className={styles.metaGroup}>
