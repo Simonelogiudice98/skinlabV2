@@ -40,10 +40,16 @@ export type MetaBox = {
   note?: string;
 };
 
+export type Savings = {
+  amount: string;
+  comparison: string;
+};
+
 export interface SignaturePlan {
   badge: string;
   title: string;
   price: string;
+  savings: Savings;
   paragraphs: string[];
   includesHeading: string;
   includes: IncludeItem[];
@@ -53,6 +59,7 @@ export interface SignaturePlan {
 export interface PlanCard {
   title: string;
   price: string;
+  savings: Savings;
   description: string;
   performedWith?: string;
   includesHeading: string;

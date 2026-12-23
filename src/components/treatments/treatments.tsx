@@ -7,6 +7,7 @@ import type {
   Membership,
   MetaBox,
   Pathway,
+  Savings,
   TreatmentsContent,
 } from "../../interfaces/skinLab.types";
 import BookConsultationButton from "../bookConsultationButton/BookConsultationButton";
@@ -24,13 +25,11 @@ interface Props {
   content: TreatmentsContent;
 }
 
-function SavingsBanner() {
+function SavingsBanner({ amount, comparison }: Savings) {
   return (
     <p className={styles.savings}>
-      <strong className={styles.savingsAmount}>Save £75</strong>{" "}
-      <em className={styles.savingsComparison}>
-        Compared with individual treatments
-      </em>
+      <strong className={styles.savingsAmount}>{amount}</strong>{" "}
+      <em className={styles.savingsComparison}>{comparison}</em>
     </p>
   );
 }
@@ -223,7 +222,7 @@ export default function TreatmentsSection({ content }: Props) {
               <span className={`${styles.price} ${styles.signaturePrice}`}>
                 {signaturePlan.price}
               </span>
-              <SavingsBanner />
+              <SavingsBanner {...signaturePlan.savings} />
             </div>
           </div>
 
@@ -259,7 +258,7 @@ export default function TreatmentsSection({ content }: Props) {
                 <span className={styles.price}>{plan.price}</span>
               </div>
 
-              <SavingsBanner />
+              <SavingsBanner {...plan.savings} />
 
               <p className={styles.text}>{plan.description}</p>
               {plan.performedWith ? (

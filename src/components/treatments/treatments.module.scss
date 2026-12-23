@@ -67,10 +67,11 @@
 .price {
   flex-shrink: 0;
   font-family: var(--family-display);
-  font-size: var(--text-xl);
+  font-size: var(--text-2xl);
+  font-variant-numeric: lining-nums;
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-tight);
-  color: var(--color-accent-deep);
+  color: color-mix(in srgb, var(--color-ink) 75%, var(--color-surface-alt));
   white-space: nowrap;
 }
 
@@ -117,7 +118,7 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: var(--space-2xs);
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
   font-weight: var(--weight-semibold);
   font-variant-numeric: lining-nums;
   letter-spacing: var(--tracking-wide);
@@ -376,7 +377,7 @@
 }
 
 .signaturePrice {
-  font-size: var(--text-2xl);
+  font-size: var(--text-3xl);
 }
 
 .signaturePriceBlock {
@@ -412,9 +413,12 @@
     gap: var(--space-2xs);
   }
 
-  .cardTitle,
-  .price {
+  .cardTitle {
     font-size: clamp(var(--text-md), 7cqi, var(--text-xl));
+  }
+
+  .price {
+    font-size: clamp(var(--text-xl), 9cqi, var(--text-2xl));
   }
 }
 
