@@ -11,7 +11,7 @@
 
 :root {
   /* ---------------------------------------------------------------------
-     1. Brand palette — the only six hues in the system.
+     1. Brand palette
      --------------------------------------------------------------------- */
   --color-bg: #f0ebdd; /* Eggshell     — the page */
   --color-surface: #e7e2d6; /* Oat Latte    — alternating band */
@@ -19,10 +19,10 @@
   --color-accent-warm: #ddbaae; /* Dusty Blush  — the rarest accent */
   --color-accent: #818265; /* Muted Sage   — primary action, small marks */
   --color-ink: #4a372f; /* Roman Coffee — text, one dark band */
+  --color-price: #301E14;
 
   /* ---------------------------------------------------------------------
-     2. Derived tints / shades / alphas. All are mixes of the six above —
-        no new hue is introduced.
+     2. Derived tints / shades / alphas
      --------------------------------------------------------------------- */
 
   /* Ink. Two text weights only: full and soft. Secondary information is

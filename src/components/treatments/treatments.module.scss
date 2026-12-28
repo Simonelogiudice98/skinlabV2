@@ -71,7 +71,7 @@
   font-variant-numeric: lining-nums;
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-tight);
-  color: color-mix(in srgb, var(--color-ink) 75%, var(--color-surface-alt));
+  color: var(--color-price);
   white-space: nowrap;
 }
 
